@@ -1,0 +1,8 @@
+{
+  "name": "TraceMind — Playwright TypeScript Course",
+  "description": "Interactive Playwright and TypeScript course from basic locators to expert CI sharding, feasibility matrix, and AI Tutor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

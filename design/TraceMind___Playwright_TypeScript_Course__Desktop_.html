@@ -1,0 +1,1183 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TraceMind — Playwright TypeScript Course (Basic to Expert)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7ff34b9616a9253e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0F766E',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#231914',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EAD6CD',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EB',
+        'light-surface-container': '#FEEAE1',
+        'light-surface-container-high': '#F8E4DB',
+        'light-surface-container-highest': '#F2DFD6',
+        'light-on-surface': '#231914',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#3A2E28',
+        'light-inverse-on-surface': '#FFEDE5',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110C',
+        'dark-on-background': '#F2DFD6',
+        'dark-surface': '#1B110C',
+        'dark-surface-dim': '#1B110C',
+        'dark-surface-bright': '#433731',
+        'dark-surface-container-lowest': '#150C08',
+        'dark-surface-container-low': '#231914',
+        'dark-surface-container': '#281D18',
+        'dark-surface-container-high': '#332822',
+        'dark-surface-container-highest': '#3E322C',
+        'dark-on-surface': '#F2DFD6',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#F2DFD6',
+        'dark-inverse-on-surface': '#3A2E28',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Red+Hat+Mono:wght@400;500&amp;family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-screen flex flex-col pb-24">
+
+    <!-- Top Navigation (Shared App Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../tracemind-home/TraceMindHome.html" class="flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="24" height="24" rx="6" class="fill-light-primary"></rect>
+              <path d="M9 10L13 14L9 18" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M14.5 18H19" stroke="#99EFE5" stroke-width="2.2" stroke-linecap="round"></path>
+            </svg>
+            <span class="font-headline text-title-lg text-light-on-surface">TraceMind</span>
+          </a>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="hidden sm:inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+            <span data-design-text-token="label-md">Playwright + TS 1.50</span>
+          </span>
+        </div>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../tracemind-home/TraceMindHome.html#playground" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">AI Studio</a>
+          <a href="../tracemind-home/TraceMindHome.html#self-healing" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Self-Healing</a>
+          <a href="../tracemind-home/TraceMindHome.html#browser-matrix" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Browser Matrix</a>
+          <a href="#course-curriculum" aria-current="page" class="font-label text-label-lg text-light-primary transition-colors duration-state-change">TS Course</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-copilot-header" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg shadow-sm hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Ask AI Copilot</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="header-run-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">Run Suite</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Course Hero & Progress Overview -->
+      <section id="course-overview" class="max-w-7xl mx-auto px-gutter-lg py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+              Playwright &amp; TypeScript Mastery: Basic to Expert.
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              16 hands-on engineering modules across 4 skill tiers—from your first typed <span class="font-mono text-mono-md text-light-on-surface">getByRole</span> locator and auto-waiting assertion to custom fixtures, network mocking, and parallel CI sharding.
+            </p>
+          </div>
+
+          <!-- Progress & Mastery Summary Card -->
+          <div class="lg:col-span-5">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">school</span>
+                  <h2 class="font-headline text-title-lg text-light-on-surface">Curriculum Progress</h2>
+                </div>
+                <span id="course-progress-pct" class="font-mono text-mono-md text-light-secondary tabular-nums">12%</span>
+              </header>
+
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="2" aria-valuemin="0" aria-valuemax="16" aria-label="Course lessons completed">
+                <div id="course-progress-bar" class="h-full bg-light-secondary rounded-full transition-all duration-state-change" style="width: 12.5%;"></div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-md pt-gutter-xs">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span id="course-completed-count" class="font-headline text-headline-md text-light-on-surface tabular-nums">2 / 16</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Lessons done</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-headline-md text-light-secondary tabular-nums">4 Tiers</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Basic to Expert</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-headline-md text-light-primary tabular-nums">6h 15m</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">TypeScript labs</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Curriculum & Live TypeScript Lab -->
+      <section id="course-curriculum" class="bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg py-section-lg flex flex-col gap-gutter-xl">
+
+          <!-- Level Filter Tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div role="tablist" aria-label="Course skill levels" class="flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded-md sm:rounded-full bg-light-surface-container border border-light-outline-variant">
+              <button type="button" role="tab" aria-selected="true" data-level="all" class="level-tab px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg shadow-sm cursor-pointer">
+                <span data-design-text-token="label-lg">All (16)</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-level="Basic" class="level-tab px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg cursor-pointer">
+                <span data-design-text-token="label-lg">Basic</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-level="Intermediate" class="level-tab px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg cursor-pointer">
+                <span data-design-text-token="label-lg">Intermediate</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-level="Advanced" class="level-tab px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg cursor-pointer">
+                <span data-design-text-token="label-lg">Advanced</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-level="Expert" class="level-tab px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg cursor-pointer">
+                <span data-design-text-token="label-lg">Expert</span>
+              </button>
+            </div>
+
+            <span id="visible-lessons-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Showing 16 of 16 modules</span>
+          </div>
+
+          <!-- Split Workspace: Module List (Left) + Interactive TypeScript Lab (Right) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left: Course Modules List -->
+            <div id="lessons-list" class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <!-- Populated and synchronized with JS so filtering & completion stay reactive -->
+            </div>
+
+            <!-- Right: Active Lesson Lab & TypeScript Playground -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+                <header class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+                  <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span id="lab-level-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Basic</span>
+                      <span id="lab-duration" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">15 min · Module 01</span>
+                    </div>
+                    <h2 id="lab-title" class="font-headline text-headline-md text-light-on-surface">Setup, tsconfig &amp; First Typed Test</h2>
+                    <p id="lab-summary" class="font-body text-body-md text-light-on-surface-variant">Initialize Playwright with strict TypeScript compiler checks, configure projects, and write your first deterministic assertion.</p>
+                  </div>
+
+                  <button id="mark-complete-btn" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md cursor-pointer transition-colors duration-state-change">
+                    <span id="mark-complete-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                    <span id="mark-complete-label">Completed</span>
+                  </button>
+                </header>
+
+                <!-- Key Engineering Takeaways -->
+                <div class="flex flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                  <span class="font-label text-label-md text-light-primary">What You Will Master</span>
+                  <ul id="lab-takeaways" class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface list-disc list-inside">
+                    <li>Enable strict: true and noUncheckedIndexedAccess in tests/tsconfig.json</li>
+                    <li>Understand test() fixture destructuring ({ page, request })</li>
+                    <li>Run headed, UI mode, and headless CI executions</li>
+                  </ul>
+                </div>
+
+                <!-- Code Toolbar -->
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span id="lab-filename" class="font-mono text-mono-sm text-light-on-surface-variant">tests/01-setup.spec.ts</span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <button id="lab-copy-btn" type="button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                      <span id="lab-copy-label">Copy TS</span>
+                    </button>
+                    <span id="lab-run-status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm tabular-nums">Ready</span>
+                  </div>
+                </div>
+
+                <!-- TypeScript Code Block -->
+                <div class="p-gutter-md rounded bg-light-inverse-surface text-light-inverse-on-surface overflow-x-auto">
+                  <pre id="lab-code-output" class="font-mono text-mono-sm leading-relaxed whitespace-pre">import { test, expect } from &#39;@playwright/test&#39;;
+
+test(&#39;loads TraceMind studio with accessible heading&#39;, async ({ page }) =&gt; {
+  await page.goto(&#39;https://tracemind.dev&#39;);
+
+  const heading = page.getByRole(&#39;heading&#39;, {
+    name: /Autonomous Playwright specs/i,
+  });
+
+  await expect(heading).toBeVisible();
+  await expect(page).toHaveTitle(/TraceMind/);
+});</pre>
+                </div>
+
+                <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                  <button id="lab-ask-ai-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">auto_awesome</span>
+                    <span>Ask AI Tutor</span>
+                  </button>
+
+                  <button id="lab-run-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container cursor-pointer transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                    <span id="lab-run-label">Run Lesson Lab</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Playwright Feasibility Matrix & Practice Scenarios -->
+      <section id="feasibility-matrix" class="bg-light-surface border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg py-section-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <h2 class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface text-balance">
+                Playwright Feasibility &amp; Practice Scenarios.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Evaluate what Playwright + TypeScript automates natively, which scenarios require sandbox hooks or network mocks, and what belongs outside browser E2E.
+              </p>
+            </div>
+
+            <div role="tablist" aria-label="Feasibility categories" class="flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded-md sm:rounded-full bg-light-surface-container border border-light-outline-variant">
+              <button type="button" role="tab" aria-selected="true" data-feas="all" class="feas-tab px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg shadow-sm cursor-pointer">
+                <span data-design-text-token="label-lg">All (6)</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-feas="Feasible" class="feas-tab px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg cursor-pointer">
+                <span data-design-text-token="label-lg">Feasible</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-feas="Conditional" class="feas-tab px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg cursor-pointer">
+                <span data-design-text-token="label-lg">Conditional</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-feas="Out of Scope" class="feas-tab px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg cursor-pointer">
+                <span data-design-text-token="label-lg">Out of Scope</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left: Feasibility Scenarios List -->
+            <div id="feasibility-list" class="lg:col-span-7 flex flex-col gap-gutter-sm"></div>
+
+            <!-- Right: Selected Scenario Playbook & Checklist -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+                <header class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+                  <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+                    <h3 id="feas-detail-title" class="font-headline text-title-lg text-light-on-surface">Multi-Step SPA &amp; Auth Reuse</h3>
+                    <span id="feas-detail-strategy" class="font-mono text-mono-sm text-light-on-surface-variant">storageState + web-first assertions</span>
+                  </div>
+                  <span id="feas-detail-badge" class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Feasible</span>
+                </header>
+
+                <p id="feas-detail-desc" class="font-body text-body-md text-light-on-surface-variant">
+                  Authenticate once in a setup project and reuse cookies and localStorage across all parallel workers for fast, deterministic RBAC testing.
+                </p>
+
+                <div class="p-gutter-md rounded bg-light-inverse-surface text-light-inverse-on-surface overflow-x-auto">
+                  <pre id="feas-detail-code" class="font-mono text-mono-sm leading-relaxed whitespace-pre">test.use({ storageState: &#39;playwright/.auth/admin.json&#39; });
+await page.goto(&#39;/admin/users&#39;);
+await expect(page.getByRole(&#39;table&#39;)).toBeVisible();</pre>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                  <span class="font-label text-label-md text-light-primary">Pre-Automation Feasibility Checklist</span>
+                  <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface list-disc list-inside">
+                    <li>Determinism: seed or reset test data via API</li>
+                    <li>Locator stability: prefer role, label, or test-id</li>
+                    <li>External isolation: sandbox or mock 3rd-party APIs</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shared App Shell) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low pb-24">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-md text-light-on-surface">TraceMind</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">AI-augmented Playwright &amp; TypeScript runner</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="../tracemind-home/TraceMindHome.html#playground" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">TypeScript SDK</a>
+          <a href="../tracemind-home/TraceMindHome.html#self-healing" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Self-Healing</a>
+          <a href="../tracemind-home/TraceMindHome.html#browser-matrix" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Trace Viewer</a>
+          <a href="#course-curriculum" class="font-label text-label-md text-light-primary">TS Course</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating AI Copilot Trigger -->
+    <button id="floating-copilot-btn" type="button" aria-label="Open TraceMind AI Copilot" class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg shadow-lg hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change cursor-pointer">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+      <span>TraceMind AI</span>
+    </button>
+
+    <!-- Interactive AI Copilot Drawer -->
+    <aside id="copilot-drawer" aria-label="TraceMind AI Copilot" hidden class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-light-surface-container-lowest border-l border-light-outline-variant shadow-2xl flex flex-col">
+      <div class="p-gutter-lg border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">auto_awesome</span>
+          <div>
+            <h2 class="font-headline text-title-lg text-light-on-surface">TraceMind AI Tutor</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Playwright + TypeScript Course Mentor</p>
+          </div>
+        </div>
+        <button id="close-copilot-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close AI Copilot" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="copilot-messages" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-secondary">TraceMind AI</span>
+          <p class="font-body text-body-md text-light-on-surface">
+            Ask me to explain any Playwright TypeScript concept—from strict Page Objects and custom fixtures to parallel CI sharding.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm">
+        <form id="copilot-form" class="flex items-center gap-gutter-sm">
+          <input id="copilot-input" type="text" placeholder="Ask about this Playwright lesson..." class="flex-1 px-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+          <button type="submit" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-accent cursor-pointer">
+            Send
+          </button>
+        </form>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      const modules = [
+        {
+          id: 1, num: '01', level: 'Basic', duration: '15 min', done: true,
+          title: 'Setup, tsconfig & First Typed Test',
+          file: 'tests/01-setup.spec.ts',
+          summary: 'Initialize Playwright with strict TypeScript compiler checks, configure browser projects, and write your first deterministic assertion.',
+          takeaways: [
+            'Enable strict: true and noUncheckedIndexedAccess in tsconfig.json',
+            'Understand test() fixture destructuring ({ page, request })',
+            'Run headed, UI mode, and headless CI executions'
+          ],
+          code: `import { test, expect } from '@playwright/test';
+
+test('loads TraceMind studio with accessible heading', async ({ page }) => {
+  await page.goto('https://tracemind.dev');
+
+  const heading = page.getByRole('heading', {
+    name: /Autonomous Playwright specs/i,
+  });
+
+  await expect(heading).toBeVisible();
+  await expect(page).toHaveTitle(/TraceMind/);
+});`
+        },
+        {
+          id: 2, num: '02', level: 'Basic', duration: '20 min', done: true,
+          title: 'Accessibility-First Locators',
+          file: 'tests/02-locators.spec.ts',
+          summary: 'Replace brittle CSS/XPath selectors with user-facing role, label, and text locators that enforce strict mode.',
+          takeaways: [
+            'Prioritize getByRole(), getByLabel(), and getByTestId()',
+            'Scope nested elements with locator.filter({ hasText })',
+            'Avoid strict-mode collisions on repeated list items'
+          ],
+          code: `import { test, expect } from '@playwright/test';
+
+test('scopes action inside specific billing card', async ({ page }) => {
+  await page.goto('/settings/billing');
+
+  const proPlanCard = page
+    .getByRole('region', { name: 'Plans' })
+    .getByRole('article')
+    .filter({ hasText: 'Pro Team' });
+
+  await proPlanCard.getByRole('button', { name: 'Upgrade' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+});`
+        },
+        {
+          id: 3, num: '03', level: 'Basic', duration: '18 min', done: false,
+          title: 'Auto-Waiting & Web-First Assertions',
+          file: 'tests/03-assertions.spec.ts',
+          summary: 'Eliminate flaky waitForTimeout calls using Playwright auto-retrying web-first assertions.',
+          takeaways: [
+            'Understand actionability checks (visible, stable, enabled)',
+            'Use async expect(locator).toHaveText() instead of textContent()',
+            'Configure custom assertion timeouts per check'
+          ],
+          code: `import { test, expect } from '@playwright/test';
+
+test('waits for async status transition without sleeps', async ({ page }) => {
+  await page.goto('/jobs');
+  await page.getByRole('button', { name: 'Trigger Build' }).click();
+
+  const statusBadge = page.getByTestId('build-status');
+  await expect(statusBadge).toHaveText('Passed', { timeout: 10_000 });
+});`
+        },
+        {
+          id: 4, num: '04', level: 'Basic', duration: '22 min', done: false,
+          title: 'Forms, Checkboxes & File Uploads',
+          file: 'tests/04-forms-uploads.spec.ts',
+          summary: 'Automate complex forms, keyboard shortcuts, select dropdowns, and multi-file uploads safely.',
+          takeaways: [
+            'Use fill() vs pressSequentially() for masked inputs',
+            'Handle native <select> with selectOption()',
+            'Upload Buffer or disk files via setInputFiles()'
+          ],
+          code: `import { test, expect } from '@playwright/test';
+
+test('submits profile form with avatar upload', async ({ page }) => {
+  await page.goto('/profile');
+  await page.getByLabel('Display name').fill('Ada Lovelace');
+  await page.getByLabel('Role').selectOption('qa-architect');
+  await page.getByLabel('Avatar').setInputFiles('fixtures/avatar.png');
+
+  await page.getByRole('button', { name: 'Save Profile' }).click();
+  await expect(page.getByRole('status')).toContainText('Saved');
+});`
+        },
+        {
+          id: 5, num: '05', level: 'Intermediate', duration: '25 min', done: false,
+          title: 'Typed Page Object Model (POM)',
+          file: 'pages/CheckoutPage.ts',
+          summary: 'Structure large test suites with strongly-typed Page Objects that encapsulate locators and user flows.',
+          takeaways: [
+            'Declare readonly Locator fields initialized in constructor',
+            'Keep assertions in tests or dedicated expect helper methods',
+            'Share typed POMs across specs via fixtures'
+          ],
+          code: `import { type Locator, type Page, expect } from '@playwright/test';
+
+export class CheckoutPage {
+  readonly cardInput: Locator;
+  readonly payButton: Locator;
+
+  constructor(readonly page: Page) {
+    this.cardInput = page.getByLabel('Card number');
+    this.payButton = page.getByRole('button', { name: /Pay/i });
+  }
+
+  async submitPayment(cardNumber: string): Promise<void> {
+    await this.cardInput.fill(cardNumber);
+    await this.payButton.click();
+    await expect(this.page.getByRole('heading', { name: 'Confirmed' })).toBeVisible();
+  }
+}`
+        },
+        {
+          id: 6, num: '06', level: 'Intermediate', duration: '28 min', done: false,
+          title: 'Custom Fixtures & Dependency Injection',
+          file: 'fixtures/appFixtures.ts',
+          summary: 'Extend Playwright test with typed fixtures for automatic setup, teardown, and isolated test state.',
+          takeaways: [
+            'Define Worker vs Test scoped fixtures with test.extend<T>()',
+            'Guarantee teardown runs even when a test fails',
+            'Compose multiple fixture files with mergeTests()'
+          ],
+          code: `import { test as base } from '@playwright/test';
+import { CheckoutPage } from '../pages/CheckoutPage';
+
+type AppFixtures = { checkoutPage: CheckoutPage };
+
+export const test = base.extend<AppFixtures>({
+  checkoutPage: async ({ page }, use) => {
+    const checkout = new CheckoutPage(page);
+    await page.goto('/checkout');
+    await use(checkout);
+  },
+});`
+        },
+        {
+          id: 7, num: '07', level: 'Intermediate', duration: '24 min', done: false,
+          title: 'Network Interception & API Mocking',
+          file: 'tests/07-network-mock.spec.ts',
+          summary: 'Intercept HTTP/GraphQL traffic, simulate 500 errors, and assert outgoing request payloads.',
+          takeaways: [
+            'Stub JSON responses deterministically with page.route()',
+            'Modify live responses with route.fetch() + route.fulfill()',
+            'Wait for specific API calls using page.waitForResponse()'
+          ],
+          code: `import { test, expect } from '@playwright/test';
+
+test('renders fallback banner when telemetry API returns 503', async ({ page }) => {
+  await page.route('**/api/v1/telemetry', async (route) => {
+    await route.fulfill({
+      status: 503,
+      contentType: 'application/json',
+      body: JSON.stringify({ error: 'Upstream unavailable' }),
+    });
+  });
+
+  await page.goto('/dashboard');
+  await expect(page.getByRole('alert')).toContainText('Upstream unavailable');
+});`
+        },
+        {
+          id: 8, num: '08', level: 'Intermediate', duration: '22 min', done: false,
+          title: 'Multi-Tab, Popups & iFrames',
+          file: 'tests/08-iframes-popups.spec.ts',
+          summary: 'Test OAuth popups, new browser tabs, and nested payment iFrames like Stripe 3DS.',
+          takeaways: [
+            'Interact inside cross-origin frames with page.frameLocator()',
+            'Capture new tabs via context.waitForEvent("page")',
+            'Verify popup URLs and postMessage handshakes'
+          ],
+          code: `import { test, expect } from '@playwright/test';
+
+test('completes 3DS challenge inside nested iframe', async ({ page }) => {
+  await page.goto('/checkout');
+  const frame = page.frameLocator('iframe[title="3DS Challenge"]');
+  await frame.getByRole('button', { name: 'Approve' }).click();
+  await expect(page.getByText('Payment verified')).toBeVisible();
+});`
+        },
+        {
+          id: 9, num: '09', level: 'Advanced', duration: '26 min', done: false,
+          title: 'Auth State Reuse & StorageState',
+          file: 'tests/auth.setup.ts',
+          summary: 'Authenticate once in a setup project and reuse cookies/localStorage across all parallel workers.',
+          takeaways: [
+            'Configure dependencies: ["setup"] in playwright.config.ts',
+            'Persist session tokens to playwright/.auth/admin.json',
+            'Test multi-role RBAC with per-file test.use({ storageState })'
+          ],
+          code: `import { test as setup, expect } from '@playwright/test';
+
+const authFile = 'playwright/.auth/user.json';
+
+setup('authenticate as admin', async ({ page }) => {
+  await page.goto('/login');
+  await page.getByLabel('Email').fill(process.env.ADMIN_EMAIL!);
+  await page.getByLabel('Password').fill(process.env.ADMIN_PASS!);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page).toHaveURL('/dashboard');
+  await page.context().storageState({ path: authFile });
+});`
+        },
+        {
+          id: 10, num: '10', level: 'Advanced', duration: '24 min', done: false,
+          title: 'API Testing + Hybrid UI/API Flows',
+          file: 'tests/10-api-hybrid.spec.ts',
+          summary: 'Seed test data via Playwright APIRequestContext before opening the browser for ultra-fast E2E tests.',
+          takeaways: [
+            'Use request.post() with typed response interfaces',
+            'Verify HTTP status, headers, and JSON payloads',
+            'Clean up created entities in afterEach hooks'
+          ],
+          code: `import { test, expect } from '@playwright/test';
+
+test('seeds order via API and verifies in UI', async ({ request, page }) => {
+  const res = await request.post('/api/orders', { data: { sku: 'PRO-YEAR', qty: 1 } });
+  expect(res.ok()).toBeTruthy();
+  const { orderId } = (await res.json()) as { orderId: string };
+
+  await page.goto(\`/orders/\${orderId}\`);
+  await expect(page.getByRole('heading')).toContainText(orderId);
+});`
+        },
+        {
+          id: 11, num: '11', level: 'Advanced', duration: '20 min', done: false,
+          title: 'Trace Viewer, Time-Travel & Flake Triage',
+          file: 'playwright.config.ts',
+          summary: 'Capture full DOM snapshots, console logs, and network waterfalls on CI retries to diagnose flakes in seconds.',
+          takeaways: [
+            'Set trace: "on-first-retry" for zero-overhead CI runs',
+            'Inspect before/after action snapshots in Trace Viewer',
+            'Attach custom annotations and screenshots to testInfo'
+          ],
+          code: `import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  retries: process.env.CI ? 2 : 0,
+  use: {
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+  },
+});`
+        },
+        {
+          id: 12, num: '12', level: 'Advanced', duration: '22 min', done: false,
+          title: 'Visual Regression & Screenshot Diffs',
+          file: 'tests/12-visual-diff.spec.ts',
+          summary: 'Catch unintended CSS regressions with pixel-accurate screenshot comparisons and dynamic region masking.',
+          takeaways: [
+            'Mask timestamps and avatars with mask: [locator]',
+            'Control tolerance via maxDiffPixelRatio',
+            'Update baselines cleanly in Dockerized Linux CI'
+          ],
+          code: `import { test, expect } from '@playwright/test';
+
+test('matches pricing table visual baseline', async ({ page }) => {
+  await page.goto('/pricing');
+  await expect(page.getByTestId('pricing-grid')).toHaveScreenshot('pricing.png', {
+    mask: [page.getByTestId('live-clock')],
+    maxDiffPixelRatio: 0.01,
+  });
+});`
+        },
+        {
+          id: 13, num: '13', level: 'Expert', duration: '30 min', done: false,
+          title: 'Parallel Sharding & Worker Isolation',
+          file: '.github/workflows/playwright.yml',
+          summary: 'Scale thousands of Playwright tests across GitHub Actions matrices using --shard and blob report merging.',
+          takeaways: [
+            'Partition suites with --shard=1/4 across CI runners',
+            'Use workerInfo.parallelIndex for isolated DB schemas',
+            'Merge blob reports into a single HTML artifact'
+          ],
+          code: `import { test as base } from '@playwright/test';
+
+export const test = base.extend<{}, { workerSchema: string }>({
+  workerSchema: [async ({}, use, workerInfo) => {
+    const schema = \`test_worker_\${workerInfo.parallelIndex}\`;
+    await use(schema);
+  }, { scope: 'worker' }],
+});`
+        },
+        {
+          id: 14, num: '14', level: 'Expert', duration: '28 min', done: false,
+          title: 'Component Testing & Shadow DOM',
+          file: 'src/Button.spec.tsx',
+          summary: 'Mount React/TypeScript components directly in real browsers and pierce Shadow DOM boundaries.',
+          takeaways: [
+            'Use @playwright/experimental-ct-react for component mounts',
+            'Pass typed props and assert emitted callbacks',
+            'Verify CSS computed styles and focus rings in WebKit'
+          ],
+          code: `import { test, expect } from '@playwright/experimental-ct-react';
+import { ActionButton } from './ActionButton';
+
+test('fires onRun callback when clicked', async ({ mount }) => {
+  let triggered = false;
+  const component = await mount(
+    <ActionButton label="Run Suite" onRun={() => { triggered = true; }} />
+  );
+  await component.getByRole('button', { name: 'Run Suite' }).click();
+  expect(triggered).toBe(true);
+});`
+        },
+        {
+          id: 15, num: '15', level: 'Expert', duration: '25 min', done: false,
+          title: 'Accessibility Audits & Performance Budgets',
+          file: 'tests/15-a11y-perf.spec.ts',
+          summary: 'Enforce WCAG 2.1 AA compliance with axe-core and fail PRs that regress Core Web Vitals.',
+          takeaways: [
+            'Scan rendered pages with AxeBuilder({ page }).analyze()',
+            'Assert zero critical/serious violations in CI',
+            'Measure LCP and CLS via PerformanceObserver'
+          ],
+          code: `import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('checkout has zero WCAG AA violations', async ({ page }) => {
+  await page.goto('/checkout');
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});`
+        },
+        {
+          id: 16, num: '16', level: 'Expert', duration: '30 min', done: false,
+          title: 'AI Self-Healing & Autonomous Agents',
+          file: 'tracemind.config.ts',
+          summary: 'Combine Playwright accessibility snapshots with AI locator recovery and automated PR patch synthesis.',
+          takeaways: [
+            'Capture semantic aria-trees on locator timeout',
+            'Gate auto-patches on >= 95% confidence + strict mode check',
+            'Emit typed Playwright diffs back to your pull request'
+          ],
+          code: `import { defineAgentWorkflow } from '@tracemind/playwright-ai';
+
+export default defineAgentWorkflow({
+  name: 'expert-self-heal-guard',
+  policy: 'strict-a11y-locators',
+  engines: ['chromium', 'webkit', 'firefox'],
+  selfHeal: { minConfidence: 0.95, openPatchPR: true },
+});`
+        }
+      ];
+
+      let activeLevel = 'all';
+      let activeLessonId = 1;
+
+      const lessonsListEl = document.getElementById('lessons-list');
+      const visibleCountEl = document.getElementById('visible-lessons-count');
+      const progressPctEl = document.getElementById('course-progress-pct');
+      const progressBarEl = document.getElementById('course-progress-bar');
+      const completedCountEl = document.getElementById('course-completed-count');
+
+      const labLevelBadge = document.getElementById('lab-level-badge');
+      const labDuration = document.getElementById('lab-duration');
+      const labTitle = document.getElementById('lab-title');
+      const labSummary = document.getElementById('lab-summary');
+      const labTakeaways = document.getElementById('lab-takeaways');
+      const labFilename = document.getElementById('lab-filename');
+      const labCodeOutput = document.getElementById('lab-code-output');
+      const labRunStatus = document.getElementById('lab-run-status');
+      const markCompleteBtn = document.getElementById('mark-complete-btn');
+      const markCompleteIcon = document.getElementById('mark-complete-icon');
+      const markCompleteLabel = document.getElementById('mark-complete-label');
+
+      function updateProgress() {
+        const doneCount = modules.filter(m => m.done).length;
+        const pct = Math.round((doneCount / modules.length) * 100);
+        progressPctEl.textContent = `${pct}%`;
+        progressBarEl.style.width = `${pct}%`;
+        completedCountEl.textContent = `${doneCount} / ${modules.length}`;
+      }
+
+      function renderLab() {
+        const mod = modules.find(m => m.id === activeLessonId) || modules[0];
+        labLevelBadge.textContent = mod.level;
+        labDuration.textContent = `${mod.duration} · Module ${mod.num}`;
+        labTitle.textContent = mod.title;
+        labSummary.textContent = mod.summary;
+        labFilename.textContent = mod.file;
+        labCodeOutput.textContent = mod.code;
+        labRunStatus.textContent = 'Ready';
+        labTakeaways.innerHTML = mod.takeaways.map(t => `<li>${t}</li>`).join('');
+
+        markCompleteIcon.textContent = mod.done ? 'check_circle' : 'radio_button_unchecked';
+        markCompleteLabel.textContent = mod.done ? 'Completed' : 'Mark Complete';
+        markCompleteBtn.classList.toggle('bg-light-secondary-container', mod.done);
+        markCompleteBtn.classList.toggle('text-light-on-secondary-container', mod.done);
+        markCompleteBtn.classList.toggle('bg-light-surface-container', !mod.done);
+        markCompleteBtn.classList.toggle('text-light-on-surface', !mod.done);
+      }
+
+      function renderModules() {
+        const filtered = activeLevel === 'all' ? modules : modules.filter(m => m.level === activeLevel);
+        visibleCountEl.textContent = `Showing ${filtered.length} of ${modules.length} modules`;
+
+        lessonsListEl.innerHTML = filtered.map(m => {
+          const selected = m.id === activeLessonId;
+          const badgeClass = m.level === 'Expert'
+            ? 'bg-light-primary text-light-on-primary'
+            : m.level === 'Advanced'
+              ? 'bg-light-surface-container text-light-on-surface'
+              : 'bg-light-secondary-container text-light-on-secondary-container';
+
+          return `
+            <div
+              role="button"
+              tabindex="0"
+              data-lesson-id="${m.id}"
+              class="lesson-item flex items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-lowest border ${selected ? 'border-light-primary' : 'border-light-outline-variant hover:border-light-secondary'} cursor-pointer transition-colors duration-state-change"
+            >
+              <div class="flex items-center gap-gutter-md min-w-0 flex-1">
+                <span class="shrink-0 material-symbols-outlined text-title-lg ${m.done ? 'text-light-secondary' : 'text-light-outline'}" aria-hidden="true">${m.done ? 'check_circle' : 'radio_button_unchecked'}</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span class="font-headline text-title-md text-light-on-surface">${m.num}. ${m.title}</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">${m.file} · ${m.duration}</span>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full ${badgeClass} font-label text-label-md">${m.level}</span>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.lesson-item').forEach(el => {
+          el.addEventListener('click', () => {
+            activeLessonId = Number(el.dataset.lessonId);
+            renderModules();
+            renderLab();
+          });
+        });
+      }
+
+      document.querySelectorAll('.level-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeLevel = tab.dataset.level;
+          const firstMatch = activeLevel === 'all' ? modules[0] : modules.find(m => m.level === activeLevel);
+          if (firstMatch && !modules.some(m => m.id === activeLessonId && (activeLevel === 'all' || m.level === activeLevel))) {
+            activeLessonId = firstMatch.id;
+          }
+          document.querySelectorAll('.level-tab').forEach(t => {
+            const selected = t === tab;
+            t.setAttribute('aria-selected', String(selected));
+            t.classList.toggle('bg-light-surface-container-lowest', selected);
+            t.classList.toggle('text-light-on-surface', selected);
+            t.classList.toggle('shadow-sm', selected);
+            t.classList.toggle('text-light-on-surface-variant', !selected);
+          });
+          renderModules();
+          renderLab();
+        });
+      });
+
+      markCompleteBtn.addEventListener('click', () => {
+        const mod = modules.find(m => m.id === activeLessonId);
+        if (!mod) return;
+        mod.done = !mod.done;
+        updateProgress();
+        renderModules();
+        renderLab();
+      });
+
+      document.getElementById('lab-copy-btn').addEventListener('click', () => {
+        const label = document.getElementById('lab-copy-label');
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(labCodeOutput.textContent).catch(() => {});
+        }
+        label.textContent = 'Copied';
+        setTimeout(() => { label.textContent = 'Copy TS'; }, 1400);
+      });
+
+      document.getElementById('lab-run-btn').addEventListener('click', () => {
+        const runLabel = document.getElementById('lab-run-label');
+        runLabel.textContent = 'Running Lab...';
+        labRunStatus.textContent = 'Executing...';
+        setTimeout(() => {
+          runLabel.textContent = 'Run Lesson Lab';
+          labRunStatus.textContent = 'Passed (940ms)';
+        }, 450);
+      });
+
+      document.getElementById('header-run-btn').addEventListener('click', () => {
+        document.getElementById('lab-run-btn').click();
+      });
+
+      // AI Tutor Drawer
+      const drawer = document.getElementById('copilot-drawer');
+      const copilotMessages = document.getElementById('copilot-messages');
+      const copilotInput = document.getElementById('copilot-input');
+
+      function openDrawer(prefill) {
+        drawer.hidden = false;
+        if (prefill) copilotInput.value = prefill;
+        copilotInput.focus();
+      }
+
+      document.getElementById('open-copilot-header').addEventListener('click', () => openDrawer());
+      document.getElementById('floating-copilot-btn').addEventListener('click', () => openDrawer());
+      document.getElementById('lab-ask-ai-btn').addEventListener('click', () => {
+        const mod = modules.find(m => m.id === activeLessonId) || modules[0];
+        openDrawer(`Explain "${mod.title}" in Playwright TypeScript`);
+      });
+      document.getElementById('close-copilot-btn').addEventListener('click', () => { drawer.hidden = true; });
+
+      document.getElementById('copilot-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = copilotInput.value.trim();
+        if (!q) return;
+        copilotInput.value = '';
+        const userBubble = document.createElement('div');
+        userBubble.className = 'self-end max-w-xs p-gutter-md rounded-md bg-light-primary text-light-on-primary font-body text-body-md';
+        userBubble.textContent = q;
+        copilotMessages.appendChild(userBubble);
+
+        const reply = document.createElement('div');
+        reply.className = 'p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs';
+        reply.innerHTML = `
+          <span class="font-label text-label-md text-light-secondary">TraceMind AI</span>
+          <p class="font-body text-body-md text-light-on-surface">
+            Use strict TypeScript types (<code class="font-mono text-mono-sm">Page</code>, <code class="font-mono text-mono-sm">Locator</code>) and web-first assertions so Playwright auto-waits without manual timeouts.
+          </p>
+        `;
+        copilotMessages.appendChild(reply);
+        copilotMessages.scrollTop = copilotMessages.scrollHeight;
+      });
+
+      // Feasibility Matrix & Practice Scenarios
+      const feasibilityScenarios = [
+        {
+          id: 'spa-auth',
+          title: 'Multi-Step SPA & Auth Reuse',
+          tier: 'Feasible',
+          strategy: 'storageState + web-first assertions',
+          desc: 'Authenticate once in a setup project and reuse cookies and localStorage across all parallel workers for fast, deterministic RBAC testing.',
+          code: `test.use({ storageState: 'playwright/.auth/admin.json' });\nawait page.goto('/admin/users');\nawait expect(page.getByRole('table')).toBeVisible();`
+        },
+        {
+          id: 'api-hybrid',
+          title: 'Hybrid API Seeding + Network Mocking',
+          tier: 'Feasible',
+          strategy: 'APIRequestContext + page.route()',
+          desc: 'Seed records via request.post() before opening the browser, and stub 503/edge responses with page.route() for zero-flake error testing.',
+          code: `await page.route('**/api/v1/billing', r => r.fulfill({ status: 503 }));\nawait page.goto('/billing');\nawait expect(page.getByRole('alert')).toBeVisible();`
+        },
+        {
+          id: 'captcha-otp',
+          title: 'CAPTCHA, Bot Checks & SMS OTP',
+          tier: 'Conditional',
+          strategy: 'Staging bypass token / Mailhog API',
+          desc: 'Never automate real CAPTCHAs or personal SMS inboxes. Use staging test keys, bypass headers, or query a test-only OTP endpoint via request.',
+          code: `const res = await request.get('/api/test/latest-otp?user=qa');\nconst { code } = await res.json();\nawait page.getByLabel('OTP Code').fill(code);`
+        },
+        {
+          id: 'stripe-3ds',
+          title: 'Hosted Payment Gateways & 3DS iFrames',
+          tier: 'Conditional',
+          strategy: 'frameLocator + sandbox test cards',
+          desc: 'Interact inside cross-origin payment frames using page.frameLocator() with provider sandbox cards, or stub webhook callbacks in CI.',
+          code: `const frame = page.frameLocator('iframe[title="3DS Challenge"]');\nawait frame.getByRole('button', { name: 'Complete Auth' }).click();`
+        },
+        {
+          id: 'media-perms',
+          title: 'Camera, Microphone & Geolocation Prompts',
+          tier: 'Conditional',
+          strategy: 'context.grantPermissions + fake media',
+          desc: 'Bypass native OS permission popups by granting browser permissions on the BrowserContext and launching Chromium with fake media flags.',
+          code: `await context.grantPermissions(['camera', 'microphone']);\nawait page.goto('/studio/voice-check');`
+        },
+        {
+          id: 'native-drm',
+          title: 'Native OS Apps, DRM Video & Load Testing',
+          tier: 'Out of Scope',
+          strategy: 'Use Appium / k6 outside Playwright',
+          desc: 'Native desktop/mobile binaries, Widevine DRM streams, and 10k+ VU load tests belong to dedicated tools like Appium or k6.',
+          code: `// Keep Playwright focused on browser E2E, Trace Viewer,\n// Web Vitals, and WCAG accessibility gates.`
+        }
+      ];
+
+      let activeFeasFilter = 'all';
+      let activeFeasId = 'spa-auth';
+
+      const feasListEl = document.getElementById('feasibility-list');
+      const feasTitleEl = document.getElementById('feas-detail-title');
+      const feasStrategyEl = document.getElementById('feas-detail-strategy');
+      const feasBadgeEl = document.getElementById('feas-detail-badge');
+      const feasDescEl = document.getElementById('feas-detail-desc');
+      const feasCodeEl = document.getElementById('feas-detail-code');
+
+      function renderFeasibilityDetail() {
+        const item = feasibilityScenarios.find(s => s.id === activeFeasId) || feasibilityScenarios[0];
+        feasTitleEl.textContent = item.title;
+        feasStrategyEl.textContent = item.strategy;
+        feasBadgeEl.textContent = item.tier;
+        feasDescEl.textContent = item.desc;
+        feasCodeEl.textContent = item.code;
+
+        feasBadgeEl.className = item.tier === 'Feasible'
+          ? 'shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md'
+          : item.tier === 'Conditional'
+            ? 'shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container text-light-primary font-label text-label-md'
+            : 'shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md';
+      }
+
+      function renderFeasibilityList() {
+        const filtered = activeFeasFilter === 'all'
+          ? feasibilityScenarios
+          : feasibilityScenarios.filter(s => s.tier === activeFeasFilter);
+
+        feasListEl.innerHTML = filtered.map(s => {
+          const selected = s.id === activeFeasId;
+          const tierClass = s.tier === 'Feasible'
+            ? 'bg-light-secondary-container text-light-on-secondary-container'
+            : s.tier === 'Conditional'
+              ? 'bg-light-surface-container text-light-primary'
+              : 'bg-light-error-container text-light-on-error-container';
+
+          return `
+            <div
+              role="button"
+              tabindex="0"
+              data-feas-id="${s.id}"
+              class="feas-item flex items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-lowest border ${selected ? 'border-light-primary' : 'border-light-outline-variant hover:border-light-secondary'} cursor-pointer transition-colors duration-state-change"
+            >
+              <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+                <span class="font-headline text-title-md text-light-on-surface">${s.title}</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">${s.strategy}</span>
+              </div>
+              <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full ${tierClass} font-label text-label-md">${s.tier}</span>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.feas-item').forEach(el => {
+          el.addEventListener('click', () => {
+            activeFeasId = el.dataset.feasId;
+            renderFeasibilityList();
+            renderFeasibilityDetail();
+          });
+        });
+      }
+
+      document.querySelectorAll('.feas-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeFeasFilter = tab.dataset.feas;
+          const firstMatch = activeFeasFilter === 'all'
+            ? feasibilityScenarios[0]
+            : feasibilityScenarios.find(s => s.tier === activeFeasFilter);
+          if (firstMatch && !feasibilityScenarios.some(s => s.id === activeFeasId && (activeFeasFilter === 'all' || s.tier === activeFeasFilter))) {
+            activeFeasId = firstMatch.id;
+          }
+          document.querySelectorAll('.feas-tab').forEach(t => {
+            const selected = t === tab;
+            t.setAttribute('aria-selected', String(selected));
+            t.classList.toggle('bg-light-surface-container-lowest', selected);
+            t.classList.toggle('text-light-on-surface', selected);
+            t.classList.toggle('shadow-sm', selected);
+            t.classList.toggle('text-light-on-surface-variant', !selected);
+          });
+          renderFeasibilityList();
+          renderFeasibilityDetail();
+        });
+      });
+
+      renderFeasibilityList();
+      renderFeasibilityDetail();
+      updateProgress();
+      renderModules();
+      renderLab();
+    })();
+  </script>
+
+
+</body></html>
